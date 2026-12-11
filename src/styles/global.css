@@ -5857,3 +5857,23 @@ a[href^="tel:"]:not(.footer-top a):not(.footer-bottom a):not(.header-top a) {
     display: none;
   }
 }
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  margin: 12px 0 0;
+}
+
+.form-status-ok {
+  color: #1b7f3a;
+}
+
+.form-status-error {
+  color: #b42318;
+}

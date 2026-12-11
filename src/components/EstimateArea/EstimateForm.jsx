@@ -1,58 +1,105 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import emailjs from "emailjs-com";
+import { HONEYPOT_FIELD, getSpamDecision } from "../../lib/spamGuard";
 
 const EstimateForm = () => {
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null);
+  const startedAt = useRef(Date.now());
 
   const sendEstimateEmail = (e) => {
     e.preventDefault();
-    setLoading(true);
+    const form = e.target;
 
-    // Constructing the custom message
+    const decision = getSpamDecision({
+      honeypot: form[HONEYPOT_FIELD]?.value,
+      startedAt: startedAt.current,
+      text: [
+        form.company_name.value,
+        form.contact_name.value,
+        form.contact_role.value,
+        form.phone.value,
+        form.email.value,
+        form.best_time.value,
+        form.comments.value,
+      ].join("\n"),
+    });
+
+    if (decision === "bot") {
+      form.reset();
+      startedAt.current = Date.now();
+      setStatus({ type: "ok", text: "Request sent. We'll get back to you soon." });
+      return;
+    }
+
+    if (decision === "spam") {
+      setStatus({
+        type: "error",
+        text: "That request looks like spam. Remove extra links or promotional text and try again.",
+      });
+      return;
+    }
+
+    setLoading(true);
+    setStatus(null);
+
     const message = `
       Qotation Request\n
-      Contact Person's Name: ${e.target.contact_name.value}\n
-      Selected Service: ${e.target.service.value}\n
-      Type of Client: ${e.target.client.value}\n
-      Company Name: ${e.target.company_name.value}\n
-      Contact Person's Role: ${e.target.contact_role.value}\n
-      Phone Number: ${e.target.phone.value}\n
-      Email: ${e.target.email.value}\n
-      Best Time to Reach You: ${e.target.best_time.value}\n
-      Scope of Work: ${e.target.comments.value}\n
-      Key Dates or Timelines/Anticipated Start Date: ${e.target.start_date.value}\n
+      Contact Person's Name: ${form.contact_name.value}\n
+      Selected Service: ${form.service.value}\n
+      Type of Client: ${form.client.value}\n
+      Company Name: ${form.company_name.value}\n
+      Contact Person's Role: ${form.contact_role.value}\n
+      Phone Number: ${form.phone.value}\n
+      Email: ${form.email.value}\n
+      Best Time to Reach You: ${form.best_time.value}\n
+      Scope of Work: ${form.comments.value}\n
+      Key Dates or Timelines/Anticipated Start Date: ${form.start_date.value}\n
     `;
 
-    // Prepare the template parameters for EmailJS
     const templateParams = {
-      form_name: e.target.company_name.value,
-      from_email: e.target.email.value, // User's email
-      message: message, // Pass the constructed message as HTML
+      form_name: form.company_name.value,
+      from_email: form.email.value,
+      message: message,
     };
 
-    // Send the form data using emailjs.send
     emailjs
       .send(
-        "service_4u1ihn6", // Replace with your EmailJS service ID
-        "template_5t7xttq", // Replace with your EmailJS template ID
-        templateParams,      // Send custom template params
-        "U3QkgQwCe1fFMJR6c"       // Replace with your EmailJS user ID
+        "service_4u1ihn6",
+        "template_5t7xttq",
+        templateParams,
+        "U3QkgQwCe1fFMJR6c"
       )
       .then(
-        (result) => {
-          console.log(result.text);
+        () => {
           setLoading(false);
+          form.reset();
+          startedAt.current = Date.now();
+          setStatus({ type: "ok", text: "Request sent. We'll get back to you soon." });
         },
-        (error) => {
-          console.log(error.text);
+        () => {
           setLoading(false);
-          alert("Failed to send the estimate request, please try again.");
+          setStatus({
+            type: "error",
+            text: "Failed to send the estimate request, please try again.",
+          });
         }
       );
   };
 
   return (
-    <form onSubmit={sendEstimateEmail}>
+    <form onSubmit={sendEstimateEmail} style={{ position: "relative" }}>
+      <div className="hp-field" aria-hidden="true">
+        <label>
+          Company website
+          <input
+            type="text"
+            name={HONEYPOT_FIELD}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
       <div className="row">
         <div className="col-sm-12">
           <div className="form-grp select-grp">
@@ -113,7 +160,6 @@ const EstimateForm = () => {
         </div>
         <div className="col-sm-12">
           <div className="form-grp">
-            {/* Change the input type to date for Key Dates */}
             <input type="date" name="start_date" placeholder="Key dates or Timelines/ Anticipated Start Date" />
           </div>
         </div>
@@ -121,6 +167,11 @@ const EstimateForm = () => {
       <button type="submit" className="btn btn-two" disabled={loading}>
         {loading ? "Sending..." : "Submit Now"}
       </button>
+      {status && (
+        <p className={`form-status form-status-${status.type}`} role="status">
+          {status.text}
+        </p>
+      )}
     </form>
   );
 };

@@ -1,53 +1,95 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import emailjs from "emailjs-com";
+import { HONEYPOT_FIELD, getSpamDecision } from "../../lib/spamGuard";
 
 const ContactForm = () => {
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null);
+  const startedAt = useRef(Date.now());
 
   const sendEmail = (e) => {
     e.preventDefault();
-    setLoading(true);
+    const form = e.target;
 
-    // Constructing the custom message
+    const decision = getSpamDecision({
+      honeypot: form[HONEYPOT_FIELD]?.value,
+      startedAt: startedAt.current,
+      text: [
+        form.name.value,
+        form.email.value,
+        form.phone.value,
+        form.subject.value,
+        form.message.value,
+      ].join("\n"),
+    });
+
+    if (decision === "bot") {
+      form.reset();
+      startedAt.current = Date.now();
+      setStatus({ type: "ok", text: "Message sent. We'll get back to you soon." });
+      return;
+    }
+
+    if (decision === "spam") {
+      setStatus({
+        type: "error",
+        text: "That message looks like spam. Remove extra links or promotional text and try again.",
+      });
+      return;
+    }
+
+    setLoading(true);
+    setStatus(null);
+
     const message = `
       Contact Form\n
-      Name: ${e.target.name.value}\n
-      Subject: ${e.target.subject.value}\n
-      Phone: ${e.target.phone.value}\n
-      Email: ${e.target.email.value}\n
-      Message: ${e.target.message.value}
+      Name: ${form.name.value}\n
+      Subject: ${form.subject.value}\n
+      Phone: ${form.phone.value}\n
+      Email: ${form.email.value}\n
+      Message: ${form.message.value}
     `;
 
-    // Prepare the template parameters for EmailJS
     const templateParams = {
-      form_name: e.target.name.value,
-      from_email: e.target.email.value, // User's email
-      message: message, // Pass the constructed message as HTML
+      form_name: form.name.value,
+      from_email: form.email.value,
+      message: message,
     };
 
-    // Send the form data using emailjs.send
     emailjs
       .send(
-        "service_4u1ihn6", // Replace with your EmailJS service ID
-        "template_5t7xttq", // Replace with your EmailJS template ID
-        templateParams,      // Send custom template params
-        "U3QkgQwCe1fFMJR6c"       // Replace with your EmailJS user ID
+        "service_4u1ihn6",
+        "template_5t7xttq",
+        templateParams,
+        "U3QkgQwCe1fFMJR6c"
       )
       .then(
-        (result) => {
-          console.log(result.text);
+        () => {
           setLoading(false);
+          form.reset();
+          startedAt.current = Date.now();
+          setStatus({ type: "ok", text: "Message sent. We'll get back to you soon." });
         },
-        (error) => {
-          console.log(error.text);
+        () => {
           setLoading(false);
-          alert("Failed to send the message, please try again.");
+          setStatus({ type: "error", text: "Failed to send the message, please try again." });
         }
       );
   };
 
   return (
-    <form onSubmit={sendEmail}>
+    <form onSubmit={sendEmail} style={{ position: "relative" }}>
+      <div className="hp-field" aria-hidden="true">
+        <label>
+          Company website
+          <input
+            type="text"
+            name={HONEYPOT_FIELD}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
       <div className="row">
         <div className="col-md-6">
           <div className="form-grp">
@@ -73,10 +115,15 @@ const ContactForm = () => {
       <div className="form-grp">
         <textarea name="message" placeholder="Write message" required></textarea>
       </div>
-      
+
       <button type="submit" className="btn" disabled={loading}>
         {loading ? "Sending..." : "Send a message"}
       </button>
+      {status && (
+        <p className={`form-status form-status-${status.type}`} role="status">
+          {status.text}
+        </p>
+      )}
     </form>
   );
 };
