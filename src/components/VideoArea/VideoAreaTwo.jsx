@@ -1,9 +1,6 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { intersectingAnimation } from "../../lib/helpers";
-import Popup from "reactjs-popup";
-import "reactjs-popup/dist/index.css";
-import Iframe from "react-iframe";
 
 const VideoAreaTwo = () => {
   useEffect(() => {

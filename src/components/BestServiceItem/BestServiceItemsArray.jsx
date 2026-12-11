@@ -1,7 +1,3 @@
-const getRandomHeight = () => {
-  return Math.floor(Math.random() * (300 - 150 + 1)) + 150; // Random height between 150 and 300px
-};
-
 export const BestServiceItemsArray = [
   {
     title: "Condominium Janitorial Services",

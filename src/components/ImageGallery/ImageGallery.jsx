@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Masonry from "react-masonry-css";
-//import "react-image-lightbox/style.css";
-
 
 const photos = [
   "/img/images/about_img01.jpg",
@@ -15,24 +13,7 @@ const photos = [
   // Add more images
 ];
 
-const shuffleArray = (array) => {
-  let shuffledArray = [...array];
-  for (let i = shuffledArray.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffledArray[i], shuffledArray[j]] = [shuffledArray[j], shuffledArray[i]];
-  }
-  return shuffledArray;
-};
-
 const MyGallery = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [currentImage, setCurrentImage] = useState(0);
-  const [shuffledPhotos, setShuffledPhotos] = useState([]);
- 
-  useEffect(() => {
-    setShuffledPhotos(shuffleArray(photos));
-  }, []);
-
   const breakpointColumnsObj = {
     default: 3, // 3 columns
     1100: 2,    // 2 columns for screens < 1100px
@@ -50,7 +31,7 @@ const MyGallery = () => {
           <img
             key={index}
             src={src}
-            alt={`img-${index}`}
+            alt={`Cleaning work ${index + 1}`}
             style={{ width: "100%", cursor: "pointer", marginBottom: "10px" }}
             //onClick={() => openLightbox(index)}
           />

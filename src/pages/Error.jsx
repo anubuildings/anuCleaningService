@@ -1,7 +1,4 @@
 import React, { useEffect } from "react";
-import BreadcrumbArea2 from "../components/BreadcrumbArea/BreadcrumbArea2";
-import ContactMapArea from "../components/Contact/ContactMapArea";
-import ContactPageArea from "../components/Contact/ContactPageArea";
 import Layout from "../layouts/Layout";
 import { gsapTitleAnimation } from "../lib/gsap-lib/gsapTitleAnimation";
 

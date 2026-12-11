@@ -8,7 +8,7 @@ const BrandArea = ({ className }) => {
       <div className="container">
        <div className="row">
         <div className="col-md-4 alc od2">
-<img src="/img/images/aboutaward.jpg" className="w250" />
+<img src="/img/images/aboutaward.jpg" className="w250" alt="2023 consumer choice award" />
 
         </div>
         <div className="col-md-8 od1">

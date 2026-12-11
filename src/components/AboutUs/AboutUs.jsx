@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { intersectingAnimation } from "../../lib/helpers";
-import OdometerItem from "../Odometer/OdometerItem";
 
 const AboutUs = () => {
   useEffect(() => {

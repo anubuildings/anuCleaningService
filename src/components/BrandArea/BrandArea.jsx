@@ -8,7 +8,7 @@ const BrandArea = ({ className }) => {
       <div className="container">
        <div className="row">
         <div className="col-md-2 alc">
-        <img src="/img/images/satisfaction.png" className="satimg" />
+        <img src="/img/images/satisfaction.png" className="satimg" alt="Satisfaction guarantee" />
         </div>
         <div className="col-md-8">
           <center>
@@ -21,7 +21,7 @@ const BrandArea = ({ className }) => {
                 </center>
           </div>
           <div className="col-md-2 alc">
-          <img src="/img/images/stamp.png" className="satimg" />
+          <img src="/img/images/stamp.png" className="satimg" alt="Guarantee stamp" />
           </div>
        </div>
       </div>

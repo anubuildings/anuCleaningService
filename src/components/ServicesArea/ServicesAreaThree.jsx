@@ -107,7 +107,7 @@ const ServicesAreaThree = () => {
         });
       }
     };
-  }, [BestServiceItemsArray]);
+  }, []);
 
   return (
     <section className="services-area-three pt-125">

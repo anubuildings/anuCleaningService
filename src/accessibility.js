@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import './accessibilityMenu.css'; // Include CSS for custom styles
-import bigCursor from './big-cursor.png';
 
 const AccessibilityMenu = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -32,10 +31,6 @@ const AccessibilityMenu = () => {
     setLineHeightScale(prevScale => Math.max(prevScale - 0.1, 1)); // Decrease line height, minimum 1
   };
 
-  const toggleInvertColors = () => {
-    setIsInverted(!isInverted);
-  };
-
   const toggleGrayHues = () => {
     setIsGray(prevState => !prevState);
   };
@@ -43,17 +38,6 @@ const AccessibilityMenu = () => {
   const toggleUnderlineLinks = () => {
     setIsUnderlined(!isUnderlined);
   };
-
-  const toggleBigCursor = () => {
-    setIsBigCursor(prevState => !prevState);
-  };
-
-  const toggleLightBackground = () => {
-    setIsLightBackground(prevState => {
-        console.log('Toggling light background:', !prevState); // Log the new state
-        return !prevState; // Toggle the state
-    });
-};
 
   const resetSettings = () => {
     setTextScale(1);
@@ -67,8 +51,6 @@ const AccessibilityMenu = () => {
 
   // Apply accessibility options to body content only
   useEffect(() => {
-    const contentWrapper = document.getElementById('content-wrapper');
-
     if (textScale !== 1) {
       const style = document.createElement('style');
       style.innerHTML = `

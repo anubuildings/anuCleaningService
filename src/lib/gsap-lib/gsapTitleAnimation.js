@@ -27,7 +27,7 @@ export function gsapTitleAnimation() {
 
     var getclass = quote.closest(".tg-heading-subheading").className;
     var animation = getclass.split("animation-");
-    if (animation[1] == "style4") return;
+    if (animation[1] === "style4") return;
 
     quote.split = new SplitText(quote, {
       type: "lines,words,chars",
@@ -35,20 +35,20 @@ export function gsapTitleAnimation() {
     });
     gsap.set(quote, { perspective: 400 });
 
-    if (animation[1] == "style1") {
+    if (animation[1] === "style1") {
       gsap.set(quote.split.chars, {
         opacity: 0,
         y: "90%",
         rotateX: "-40deg",
       });
     }
-    if (animation[1] == "style2") {
+    if (animation[1] === "style2") {
       gsap.set(quote.split.chars, {
         opacity: 0,
         x: "50",
       });
     }
-    if (animation[1] == "style3") {
+    if (animation[1] === "style3") {
       gsap.set(quote.split.chars, {
         opacity: 0,
       });

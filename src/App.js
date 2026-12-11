@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useLocation, Routes, Route, Navigate } from "react-router-dom";
-import AnimatedCursor from "react-animated-cursor";
 import HomeOne from "./pages/Homes/HomeOne";
 import WOW from "wow.js";
 import AOS from "aos";

@@ -3,7 +3,6 @@ import BrandArea from "../../components/BrandArea/BrandArea";
 import BreadcrumbArea2 from "../../components/BreadcrumbArea/BreadcrumbArea2";
 import Layout from "../../layouts/Layout";
 import { gsapTitleAnimation } from "../../lib/gsap-lib/gsapTitleAnimation";
-import BeforeAfterSlider from "../../components/BeforeAfterSlider/BeforeAfterSlider";
 import { Link } from "react-router-dom";
 
 
@@ -35,7 +34,7 @@ const ServicesDetailsPage = () => {
                       after={"/img/images/after_img.jpg"}
                       
                     /> */}
-                    <img src="/img/images/carpet.jpg" alt="Service Image" style={{ width: "50%", height: "auto", display: "block" , margin: "0 auto"  }} />
+                    <img src="/img/images/carpet.jpg" alt="Carpet cleaning" style={{ width: "50%", height: "auto", display: "block" , margin: "0 auto"  }} />
 
                   </div>
               <div className="services-details-content">
